@@ -18,7 +18,12 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attribut
     if (name.startsWith('on') && typeof wert === 'function') {
       el.addEventListener(name.slice(2), wert as EventListener);
     } else if (name === 'style' && typeof wert === 'object') {
-      Object.assign(el.style, wert);
+      // setProperty kann auch CSS-Variablen wie „--farbe“ setzen (Object.assign nicht)
+      for (const [k, v] of Object.entries(wert as Record<string, string>)) {
+        if (v === undefined || v === null || v === '') continue;
+        if (k.startsWith('--')) el.style.setProperty(k, v);
+        else (el.style as unknown as Record<string, string>)[k] = v;
+      }
     } else if (name === 'value' && 'value' in el) {
       (el as HTMLInputElement).value = String(wert);
     } else if (name === 'checked' && 'checked' in el) {
