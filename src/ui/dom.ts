@@ -90,7 +90,12 @@ export function schublade(titel: string, inhalt: (schliessen: () => void) => Kin
  * Auswahl-Chips (Mehrfach- oder Einfachauswahl). Gibt das Element und eine
  * Funktion zurück, die die aktuelle Auswahl liefert.
  */
-export function chips(optionen: string[], gewaehlt: string[], opts: { einzeln?: boolean; onchange?: (auswahl: string[]) => void; name?: string } = {}) {
+export function chips(
+  optionen: string[],
+  gewaehlt: string[],
+  /** pflicht = bei Einzelauswahl kann man nicht „nichts“ wählen */
+  opts: { einzeln?: boolean; pflicht?: boolean; onchange?: (auswahl: string[]) => void; name?: string } = {},
+) {
   const auswahl = new Set(gewaehlt);
   const box = h('div', { class: 'chips', role: 'group', 'aria-label': opts.name ?? '' });
   const zeichnen = () => {
@@ -100,7 +105,10 @@ export function chips(optionen: string[], gewaehlt: string[], opts: { einzeln?: 
         class: `chip${auswahl.has(o) ? ' an' : ''}`,
         'aria-pressed': String(auswahl.has(o)),
         onclick: () => {
-          if (auswahl.has(o)) auswahl.delete(o);
+          if (auswahl.has(o)) {
+            if (opts.pflicht && auswahl.size === 1) return;
+            auswahl.delete(o);
+          }
           else {
             if (opts.einzeln) auswahl.clear();
             auswahl.add(o);

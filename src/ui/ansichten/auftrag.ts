@@ -359,7 +359,7 @@ const zahlFeld = (name: string, wert = '') =>
 
 function zeitwaageErfassen(a: Auftrag, speichern: Speichern) {
   const lagen = zustand.sd.zeitwaageLagen;
-  const phase = chips(['vor', 'nach'], [a.zeitwaage.some((m) => m.phase === 'vor') ? 'nach' : 'vor'], { einzeln: true, name: 'Phase' });
+  const phase = chips(['vor', 'nach'], [a.zeitwaage.some((m) => m.phase === 'vor') ? 'nach' : 'vor'], { einzeln: true, pflicht: true, name: 'Phase' });
   const felder = lagen.map((l) => [l, zahlFeld(l)] as const);
   const amplitude = zahlFeld('amplitude');
   const abfall = zahlFeld('abfall');

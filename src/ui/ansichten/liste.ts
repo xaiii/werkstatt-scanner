@@ -31,7 +31,7 @@ export async function listenAnsicht(ziel: HTMLElement) {
   };
 
   const suche = h('input', {
-    type: 'search', placeholder: 'Suchen: Kunde, Marke, Ref., Serien-, Komm.-Nr. …', value: filter.text,
+    type: 'search', placeholder: 'Suche: Kunde, Marke, Ref., Nr. …', value: filter.text,
     'aria-label': 'Suche', 'data-testid': 'suche',
     oninput: (e: Event) => { filter.text = (e.target as HTMLInputElement).value; zeichnen(); },
   });

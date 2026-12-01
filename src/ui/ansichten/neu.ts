@@ -25,7 +25,7 @@ export async function neuAnsicht(ziel: HTMLElement) {
   const kundeWahl = auswahl([['', '– Kunde wählen –'], [NEUER_KUNDE, '＋ Neuer Kunde …'], ...kunden.map((k) => [k.id, `${k.name}${k.typ !== 'Privatkunde' ? ` (${k.typ})` : ''}`] as [string, string])], '', { name: 'kunde', 'data-testid': 'kunde' });
   const neuName = h('input', { type: 'text', name: 'kundeName', placeholder: 'Vor- und Nachname / Firma' });
   const neuTelefon = h('input', { type: 'tel', name: 'kundeTelefon', placeholder: 'optional' });
-  const neuTyp = chips(sd.kundentypen, [sd.kundentypen[0]], { einzeln: true, name: 'Kundentyp' });
+  const neuTyp = chips(sd.kundentypen, [sd.kundentypen[0]], { einzeln: true, pflicht: true, name: 'Kundentyp' });
   const neuKundeBox = h('div', { class: 'unterbox', hidden: true }, feld('Name', neuName), feld('Telefon', neuTelefon), feld('Kundentyp', neuTyp.el));
   kundeWahl.addEventListener('change', () => { neuKundeBox.hidden = kundeWahl.value !== NEUER_KUNDE; if (!neuKundeBox.hidden) neuName.focus(); });
 
@@ -52,8 +52,8 @@ export async function neuAnsicht(ziel: HTMLElement) {
   const lieferChips = chips(sd.lieferumfang, [], { name: 'Lieferumfang' });
 
   // ---- Organisation ----
-  const zustaendig = chips(sd.mitarbeiter, [zustand.person], { einzeln: true, name: 'Zuständig' });
-  const prio = chips(sd.prioritaeten, [sd.prioritaeten[0]], { einzeln: true, name: 'Priorität' });
+  const zustaendig = chips(sd.mitarbeiter, [zustand.person], { einzeln: true, pflicht: true, name: 'Zuständig' });
+  const prio = chips(sd.prioritaeten, [sd.prioritaeten[0]], { einzeln: true, pflicht: true, name: 'Priorität' });
   const deadline = h('input', { type: 'date', name: 'deadline', value: tagePlus(14) });
 
   // ---- Fotos ----

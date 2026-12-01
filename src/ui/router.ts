@@ -44,12 +44,19 @@ export async function navigieren(ziel: HTMLElement) {
     else k.removeAttribute('aria-current');
   });
 
+  // Jede Navigation bekommt einen frischen Container. Falls eine alte
+  // Ansicht noch etwas nachlädt (z. B. nach dem Speichern), schreibt sie in
+  // ihren alten, nicht mehr sichtbaren Container – und überschreibt nicht
+  // versehentlich die neue Seite.
+  const seite = document.createElement('div');
+  seite.className = 'seite';
+  ziel.replaceChildren(seite);
   ziel.setAttribute('aria-busy', 'true');
   try {
-    await treffer.ansicht(ziel, ...parameter);
+    await treffer.ansicht(seite, ...parameter);
   } catch (e) {
     console.error(e);
-    ziel.replaceChildren(Object.assign(document.createElement('p'), { className: 'leer', textContent: `Fehler: ${(e as Error).message}` }));
+    seite.replaceChildren(Object.assign(document.createElement('p'), { className: 'leer', textContent: `Fehler: ${(e as Error).message}` }));
   }
   ziel.removeAttribute('aria-busy');
 }
