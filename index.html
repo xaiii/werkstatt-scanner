@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: nutzt auf dem iPhone auch den Bereich um die „Notch“ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Werkbank-Scanner</title>
+    <meta name="description" content="QR-Workflow für die Uhrmacherwerkstatt: Kiste scannen, Auftrag sehen, Status ändern, Fotos, Zeiten und Messwerte erfassen." />
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+    <!-- Homescreen-Installation (PWA) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Werkbank" />
+  </head>
+  <body>
+    <header class="app-kopf">
+      <a href="#/" class="logo" aria-label="Startseite">
+        <img src="./icons/icon.svg" alt="" width="28" height="28" />
+        <span>Werkbank<span class="logo-zusatz">-Scanner</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="#/" class="nav-knopf" data-nav="start">Start</a>
+        <a href="#/scan" class="nav-knopf" data-nav="scan">Scannen</a>
+        <a href="#/liste" class="nav-knopf" data-nav="liste">Aufträge</a>
+        <a href="#/neu" class="nav-knopf" data-nav="neu">Neu</a>
+        <a href="#/mehr" class="nav-knopf" data-nav="mehr">Mehr</a>
+      </nav>
+    </header>
+
+    <main id="inhalt" class="inhalt" tabindex="-1">
+      <p class="laden">Lade …</p>
+    </main>
+
+    <!-- Untere Navigation fürs Handy: mit dem Daumen erreichbar -->
+    <nav class="tab-leiste" aria-label="Navigation">
+      <a href="#/" class="nav-knopf" data-nav="start"><span class="nav-icon" aria-hidden="true">⌂</span>Start</a>
+      <a href="#/liste" class="nav-knopf" data-nav="liste"><span class="nav-icon" aria-hidden="true">☰</span>Aufträge</a>
+      <a href="#/scan" class="nav-knopf scan-tab" data-nav="scan"><span class="nav-icon" aria-hidden="true">⌖</span>Scannen</a>
+      <a href="#/neu" class="nav-knopf" data-nav="neu"><span class="nav-icon" aria-hidden="true">＋</span>Neu</a>
+      <a href="#/mehr" class="nav-knopf" data-nav="mehr"><span class="nav-icon" aria-hidden="true">⋯</span>Mehr</a>
+    </nav>
+
+    <div id="meldungen" class="meldungen" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

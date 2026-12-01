@@ -9,6 +9,7 @@ import { nummerAusText } from '../../logik/auftrag';
 import { h, meldung } from '../dom';
 import { scannerStarten } from '../scanner';
 import { seitenKopf } from '../bausteine';
+import { beimVerlassen } from '../router';
 
 /** Wird vom Router aufgerufen, wenn die Ansicht verlassen wird. */
 let stopp: (() => void) | null = null;
@@ -56,7 +57,8 @@ export async function scanAnsicht(ziel: HTMLElement) {
   );
 
   scanBeenden();
-  stopp = await scannerStarten({
+  beimVerlassen(scanBeenden);
+  const gestartet = scannerStarten({
     video,
     gefunden: (text) => oeffnen(text),
     fehler: (text) => {
@@ -65,4 +67,7 @@ export async function scanAnsicht(ziel: HTMLElement) {
       video.parentElement?.classList.add('ohne-kamera');
     },
   });
+  stopp = await gestartet;
+  // Falls die Ansicht schon verlassen wurde, während die Kamera startete
+  if (!location.hash.startsWith('#/scan')) scanBeenden();
 }
